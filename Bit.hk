@@ -1,14 +1,26 @@
 [package]
 -> name        => git
 -> version     => 0.1.0
--> description => A Git implementation written 100% in H# — the H# analogue of Rust's git2
--> author      => Bytes Developers
+-> description => A Git implementation written in H# — the H# analogue of Rust's git2
+-> authors     => ["Bit Developers"]
 -> license     => MIT
+-> lang        => h#
+
+[edition]
+-> edition => 2026
+
+[layout]
+-> src => src
 
 [build]
--> lang   => h#
--> entry  => src/lib.h#
--> output => build/libhgit
--> emit   => lib
+-> link => static
 
-[deps]
+[lib]
+-> output => hlib
+
+! `bit pack` -> dist/git-<version>-<platform>.bit (SquashFS, compiled hlib inside) — attach it to the GitHub release
+[pack]
+-> contents    => [hlib, sources, docs]
+-> compression => zstd
+
+[dependencies]
